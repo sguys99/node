@@ -1,7 +1,9 @@
 # NODE 작업 환경
 
 Git에서 심볼릭 링크를 지원하는 환경(예: Linux, macOS, WSL)과 Node 22 이상을 사용한다.
-저장소 루트에서 다음 명령으로 Claude Code와 Codex의 외부 스킬을 복원한다.
+Python 3.11 이상이 있으면 루트에서 `./tools/setup-agents.sh`로 스킬 복원, 연결 검사, Playwright·Chromium·axe-core 설치와 단위 테스트를 한 번에 실행한다. 설치 후 세션을 새로 연다.
+
+외부 스킬만 복원할 때는 다음 명령을 사용한다.
 
 ```sh
 npx --yes skills@1.13.1 install --frozen-lockfile -a codex claude-code

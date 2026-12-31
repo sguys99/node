@@ -76,6 +76,16 @@ python3 -m http.server 8000
 └── DESIGN.md           # 디자인 시스템(Command HUD 토큰·컴포넌트·3D 그래프 시각)
 ```
 
+## Codex와 Claude Code
+
+앱은 위 실행법만으로 동작합니다. 개발용 스킬과 브라우저 검증 도구까지 설정하려면 Node 22 이상과 Python 3.11 이상이 있는 Linux·macOS·WSL에서 다음 명령을 실행합니다.
+
+```sh
+./tools/setup-agents.sh
+```
+
+공통 지침은 [AGENTS.md](AGENTS.md), 상세 동작은 [구현 가이드](docs/architecture.md), 설치 범위와 진단 명령은 [작업 환경 안내](docs/agent-tools.md)에 있습니다. 그래프 작업은 Codex에서 `$node-graph`, Claude Code에서 `/node-graph`로 시작할 수 있습니다.
+
 ## 테스트
 
 순수 로직(레이아웃 반경·클러스터·통계·라벨 배치·검색)은 Node 22 내장 테스트 러너로 검증합니다. 설치나 설정 파일은 필요 없습니다.

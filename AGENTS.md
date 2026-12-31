@@ -22,5 +22,7 @@ Codex와 Claude Code가 함께 쓰는 지침이다. 응답·문서·주석은 �
 
 ## 스킬과 작업 절차
 
+그래프 작업은 `node-graph`를 우선 참고한다. 설치·복원과 브라우저 진단은 [작업 환경 안내](docs/agent-tools.md)에 있다. 환경 변경 후 `python3 tools/check-agents.py`로 연결을 확인한다.
+
 - 공통 스킬 원본은 `.agents/skills/<이름>/SKILL.md`에 두고 `.claude/skills/<이름>`은 상대 링크로 유지한다. 요청과 관련된 스킬만 읽는다.
 - Codex에서 Claude의 전용 명령이 필요하면 `.claude/commands/git/` 또는 `.claude/commands/docs/`에서 해당 Markdown 절차를 읽어 적용한다. 역할 설명은 `.claude/agents/`를 참고한다. 도구 이름·권한·모델 설정은 각 환경에서 지원하는 방식으로 처리한다.
