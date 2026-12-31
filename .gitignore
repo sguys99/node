@@ -50,3 +50,10 @@ Thumbs.db
 /data/intermediate/*
 /data/processed/*
 !/data/**/.gitkeep
+
+# 로컬 에이전트 설정과 브라우저 검증 산출물
+/.claude/settings.local.json
+/.playwright-cli/
+/.playwright-mcp/
+/test-results/
+/playwright-report/
