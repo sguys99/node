@@ -61,3 +61,20 @@ Taste는 검색 당시 최신판의 사이트 목록에 대한 Gen 경고와 자
 | /docs:update-roadmap | `.claude/commands/docs/update-roadmap.md`에 따라 검증한 항목을 반영해 줘 |
 | /git:branch, /git:commit, /git:merge, /git:pr | `.claude/commands/git/`의 해당 절차를 지정하고 허용한 Git 작업 범위를 함께 적는다 |
 | /node-graph | `$node-graph`로 모바일에서 허브 옆 라벨 겹침을 확인해 줘 |
+
+## 브라우저 검증
+
+Playwright와 axe-core를 저장소 밖의 전용 경로에 설치한다. 위에서 안내한 Chromium이 필요하다.
+
+```sh
+npm install --ignore-scripts --no-save --prefix "$HOME/.cache/node-graph-tools" \
+  @playwright/cli@0.1.27 playwright@1.67.0-alpha-2026-12-17 axe-core@4.14.1
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+다른 터미널에서 루트의 `node tools/check-graph.mjs 8000`을 실행한다. 앱의 CDN 모듈을 불러오므로 인터넷 연결이 필요하다.
+
+- 1440×900과 390×844에서 실제 WebGL 2 캔버스와 CSS2D 라벨을 검사한다. 공개 시트 요청을 차단해 같은 스냅샷을 사용한다. 모바일은 모션 줄이기와 두 데이터 경로 실패 후 재시도를 함께 확인한다.
+- 검색용 조직은 스냅샷의 마키나락스다. 검색 결과 선택, Connections 이동, 라벨·관계 전환, Reset view를 실행한다. 검증용 데이터가 바뀌면 연결이 있는 조직으로 갱신한다.
+- 초기 화면은 `test-results/graph-1440.png`, `test-results/graph-390.png`에 덮어쓴다. 커밋 대상에서 제외한다. CSV 행 수 불일치, 접근성 검사 위반, 스크립트 예외, 조작 실패가 있으면 종료 코드가 0이 아니다.
+- Live 배지와 실제 GPU 성능은 별도 확인한다. 자동 검사는 직접 수행하는 키보드·스크린 리더 검토를 모두 대체할 수 없다.
