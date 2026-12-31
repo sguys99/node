@@ -25,3 +25,19 @@ Taste는 검색 당시 최신판의 사이트 목록에 대한 Gen 경고와 자
 [공식 아카이브의 문서 중심 버전](https://github.com/Leonxlnx/taste-skill/tree/73adb37611dbaf84d996d01131ab90f711947383/skills/taste-skill)을 고정했다.
 설치 수는 스킬 전체 기준이다. Impeccable과 Pixelcore에는 Socket의 gptAnomaly 경고도 있었다.
 자동 분석 결과만으로 악성 여부를 단정하지 않는다. 외부 스크립트 실행 전 동작·통신 대상을 확인하고 실제 멤버 데이터나 인증 정보는 전송하지 않는다.
+
+## 그래프와 브라우저
+
+[CloudAI-X Three.js](https://skills.sh/cloudai-x/threejs-skills)에서 아래 8종을 설치한다(각 약 5,600~54,100회).
+예제의 Three.js 버전과 렌더러는 실제 `js/render.js`의 CDN 버전 및 WebGL 구성에 맞춘다.
+
+| 작업 | 스킬 이름(`threejs-` 뒤에 붙임) |
+|---|---|
+| 장면, 카메라, 포인터, 터치 | fundamentals, interaction |
+| 노드와 선의 형태·재질 | geometry, materials |
+| 이름표, DOM 오버레이 | labels |
+| 합성, 블룸, 색공간 | postprocessing, shaders |
+| 드로 콜, 메모리, 프레임 병목 | performance |
+
+- [data-visualization](https://skills.sh/anthropics/knowledge-work-plugins/data-visualization)(약 17,800회)은 KPI 비교, 시각적 부호화, 색각 접근성을 검토할 때 참고한다. Python 예제는 배포 앱에 넣지 않는다.
+- [playwright-cli](https://skills.sh/microsoft/playwright-cli/playwright-cli)(약 25.4만 회)는 브라우저에서 검색·선택·토글을 재현할 때 쓴다. `npx --yes @playwright/cli@0.1.27 --help`로 사용법을 확인한다. 브라우저 제어 권한과 관련해 Snyk가 High로 표시했다. 개인 계정과 분리한 로컬 검증용 세션에서 사용한다.

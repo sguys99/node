@@ -67,3 +67,9 @@ Thumbs.db
 /.claude/skills/impeccable
 /.claude/skills/pixelcore
 /.claude/skills/design-taste-frontend
+/.agents/skills/threejs-*
+/.agents/skills/data-visualization
+/.agents/skills/playwright-cli
+/.claude/skills/threejs-*
+/.claude/skills/data-visualization
+/.claude/skills/playwright-cli
