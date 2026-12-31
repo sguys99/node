@@ -80,3 +80,22 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - 검색용 조직은 스냅샷의 마키나락스다. 검색 결과 선택, Connections 이동, 라벨·관계 전환, Reset view를 실행한다. 검증용 데이터가 바뀌면 연결이 있는 조직으로 갱신한다.
 - 초기 화면은 `test-results/graph-1440.png`, `test-results/graph-390.png`에 덮어쓴다. 커밋 대상에서 제외한다. CSV 행 수 불일치, 접근성 검사 위반, 스크립트 예외, 조작 실패가 있으면 종료 코드가 0이 아니다.
 - Live 배지와 실제 GPU 성능은 별도 확인한다. 자동 검사는 직접 수행하는 키보드·스크린 리더 검토를 모두 대체할 수 없다.
+
+## 컨텍스트를 줄이는 순서
+
+아래 항목은 정리 후보로 남겨 두었다. 플러그인·스킬을 삭제하거나 전역 설정을 변경하지 않았다.
+디스크 용량과 대화에 들어가는 토큰 수는 다르다. 스킬 목록의 이름·설명, 활성 도구 목록, 실제로 읽는 지침과 실행 결과를 구분해 비교한다.
+
+| 순서 | 후보 | 판단 기준 |
+|---|---|---|
+| 1 | Claude의 Supabase·Vercel 플러그인, shadcn MCP | 현재 배포는 GitHub Pages이고 DB와 UI 프레임워크가 없다. 이 프로젝트에서 먼저 비활성화를 검토한다. |
+| 2 | Claude의 frontend-design·skill-creator·Context7 플러그인, Codex의 Impeccable 플러그인 | 프로젝트 스킬·MCP와 겹친다. 플러그인 전용 훅과 명령이 필요한지 확인한 뒤 한 경로를 고른다. |
+| 3 | sequential-thinking MCP, Next.js 전용 nextjs-app-developer·starter-cleaner 역할 | 일반적인 레이더 작업에는 쓰지 않는다. 해당 스택을 쓰는 프로젝트로 한정할 수 있다. |
+| 4 | humanize 계열 3개와 윤문 역할, PRD 계열, Pixelcore | 문서나 픽셀 작업이 드물다면 작업별 선택 설치를 고려한다. 한국어 윤문·기획에 쓰는 환경에는 유지한다. |
+| 5 | 영상·음악·광고 분석·문서 연동 등 전역 플러그인 | 다른 프로젝트에 미치는 영향이 크다. 별도 작업 프로필에서 먼저 비교하고 사용 빈도에 따라 결정한다. |
+
+비교할 때는 새 세션에서 동일한 그래프 검토 요청을 사용한다. Playwright와 node-graph를 유지하고 후보 한 그룹씩 바꾸며 사용 가능한 도구와 초기 컨텍스트를 확인한다.
+
+## 참고 문서
+
+[Codex 스킬 탐색](https://developers.openai.com/codex/skills/), [프로젝트 MCP](https://developers.openai.com/codex/mcp/), [Codex 사용자 정의 역할](https://developers.openai.com/codex/subagents/), [Claude Code 공통 지침 가져오기](https://code.claude.com/docs/en/memory)를 기준으로 경로를 구성했다. 외부 스킬은 [skills.sh 순위](https://skills.sh/)와 개별 저장소를 함께 확인했다.
