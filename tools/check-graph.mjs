@@ -64,8 +64,16 @@ try {
       (await window.axe.run()).violations.map(({ id, impact, nodes }) => [id, impact, nodes.map((n) => n.target).join(",")]));
     if (violations.length) report(violations);
 
-    if (mobile) await page.locator("#search-toggle").click();
-    else await page.keyboard.press("Control+k");
+    if (mobile) {
+      // 모바일 지표에 키보드만으로 진입하고 오른쪽으로 스크롤할 수 있어야 한다.
+      await page.locator(".repo-link").press("Tab");
+      assert(await page.locator("#kpis").evaluate((el) => el === document.activeElement));
+      await page.keyboard.press("ArrowRight");
+      await page.waitForFunction(() => document.querySelector("#kpis").scrollLeft > 0);
+      await page.locator("#search-toggle").click();
+    } else {
+      await page.keyboard.press("Control+k");
+    }
     const search = page.locator("#search-input");
     await search.fill("마키나락스");
     const selected = await page.locator('#search-list [role="option"] b').first().innerText();

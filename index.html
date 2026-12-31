@@ -58,11 +58,13 @@
 
   <body>
     <!-- ============ 그래프 (풀블리드 — 모든 크롬은 그 위 오버레이) ============ -->
-    <div id="graph" class="graph-canvas" role="img" aria-label="전문가 네트워크 3D 지식그래프"></div>
+    <main>
+      <div id="graph" class="graph-canvas" role="img" aria-label="전문가 네트워크 3D 지식그래프"></div>
+    </main>
 
     <!-- ============ HEADER ============ -->
     <header class="hud-header">
-      <a class="brand" href="./" aria-label="NODE 홈">
+      <a class="brand" href="./" aria-label="NODE Network Of Domain Experts 홈">
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           <circle cx="24" cy="24" r="15" fill="none" stroke="var(--color-mute)" stroke-width="2" />
           <circle cx="34.6" cy="13.4" r="3" fill="var(--color-body)" />
@@ -123,7 +125,7 @@
     </header>
 
     <!-- ============ KPI 스트립 (panels.js가 채움) ============ -->
-    <section id="kpis" class="kpis" aria-label="네트워크 지표"></section>
+    <section tabindex="0" id="kpis" class="kpis" aria-label="네트워크 지표"></section>
 
     <!-- ============ 좌측: 네트워크 요약 / 인력 상세 ============ -->
     <aside id="detail-panel" class="hud-panel panel-left" aria-label="Network detail">
