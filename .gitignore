@@ -57,3 +57,13 @@ Thumbs.db
 /.playwright-mcp/
 /test-results/
 /playwright-report/
+
+# skills-lock.json에서 복원하는 외부 스킬과 Claude 링크
+/.agents/skills/hallmark
+/.agents/skills/impeccable
+/.agents/skills/pixelcore
+/.agents/skills/design-taste-frontend
+/.claude/skills/hallmark
+/.claude/skills/impeccable
+/.claude/skills/pixelcore
+/.claude/skills/design-taste-frontend
