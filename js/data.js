@@ -28,7 +28,8 @@ async function fetchWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
 
 // CSV 텍스트 → 행 배열. header:true 로 첫 행을 컬럼명으로, 빈 줄은 스킵.
 function parseCsv(text) {
-  return Papa.parse(text, { header: true, skipEmptyLines: true }).data;
+  // 시트 내보내기와 수동 추가로 CRLF·LF가 섞이면 PapaParse가 두 행을 하나로 읽을 수 있다.
+  return Papa.parse(text.replace(/\r\n?/g, "\n"), { header: true, skipEmptyLines: true }).data;
 }
 
 /**

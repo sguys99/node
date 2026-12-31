@@ -87,6 +87,20 @@ try {
     }
     await page.locator("#zoom-reset").click();
     await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+    if (!mobile) {
+      // 혼합 줄바꿈의 마지막 행과 따옴표 안의 쉼표·줄바꿈을 실제 PapaParse로 검증한다.
+      await page.route("https://docs.google.com/**", (route) => route.fulfill({
+        contentType: "text/csv; charset=utf-8",
+        body: '번호,관심사\r\n1,설계\r\n2,"그래프,\r\n시각화"\n3,검색',
+      }), { times: 1 });
+      const parsed = await page.evaluate(async () => (await import("/js/data.js")).loadData());
+      assert.equal(parsed.source, "live");
+      assert.deepEqual(parsed.rows, [
+        { 번호: "1", 관심사: "설계" },
+        { 번호: "2", 관심사: "그래프,\n시각화" },
+        { 번호: "3", 관심사: "검색" },
+      ]);
+    }
     for (const error of new Set(errors)) report(error);
     console.log(width, "px 그래프 검사 종료", count, "노드");
     await page.close();
