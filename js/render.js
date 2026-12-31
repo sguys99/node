@@ -12,7 +12,8 @@
 // 색은 css/tokens.css 변수를 read(JS 하드코딩 hex 금지).
 
 import * as THREE from "https://esm.sh/three@0.180.0";
-import ForceGraph3D from "https://esm.sh/3d-force-graph@1.73.4?deps=three@0.180.0";
+// Three.js r180의 getMatrixAt()은 반환값이 없다. 선택 파티클 오류를 막기 위해 하위 의존성도 고정한다.
+import ForceGraph3D from "https://esm.sh/3d-force-graph@1.73.4?deps=three@0.180.0,three-forcegraph@1.43.4";
 import { CSS2DRenderer } from "https://esm.sh/three@0.180.0/examples/jsm/renderers/CSS2DRenderer.js";
 import { forceRadial, forceY } from "https://esm.sh/d3-force-3d@3";
 import { BASE_YEAR } from "./normalize.js";
