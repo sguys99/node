@@ -41,3 +41,11 @@ Taste는 검색 당시 최신판의 사이트 목록에 대한 Gen 경고와 자
 
 - [data-visualization](https://skills.sh/anthropics/knowledge-work-plugins/data-visualization)(약 17,800회)은 KPI 비교, 시각적 부호화, 색각 접근성을 검토할 때 참고한다. Python 예제는 배포 앱에 넣지 않는다.
 - [playwright-cli](https://skills.sh/microsoft/playwright-cli/playwright-cli)(약 25.4만 회)는 브라우저에서 검색·선택·토글을 재현할 때 쓴다. `npx --yes @playwright/cli@0.1.27 --help`로 사용법을 확인한다. 브라우저 제어 권한과 관련해 Snyk가 High로 표시했다. 개인 계정과 분리한 로컬 검증용 세션에서 사용한다.
+
+## MCP 서버
+
+신뢰한 프로젝트 루트에서 Codex를 열면 [.codex/config.toml](../.codex/config.toml), Claude Code는 [.mcp.json](../.mcp.json)을 사용한다. Codex에서 `codex mcp list`로 등록 상태를 확인한다. 도구 권한과 인증은 각 클라이언트가 관리한다.
+
+- Playwright는 격리된 헤드리스 Chromium에서 WebGL을 사용한다. 새 환경에서는 `npx --yes playwright@1.67.0-alpha-2026-12-17 install chromium`으로 MCP에 대응하는 브라우저를 설치한다. 브라우저 버전도 MCP 업데이트 시 함께 확인한다.
+- Context7은 라이브러리 문서 조회용이다. 외부 요청에 프로젝트 데이터나 인증 정보를 넣지 않는다.
+- sequential-thinking과 shadcn은 Claude의 기존 등록을 유지한다. Codex에서는 기본 비활성 상태다. 필요한 경우 해당 서버의 `enabled` 값을 바꾼다.

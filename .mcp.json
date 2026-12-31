@@ -3,7 +3,14 @@
     "playwright": {
       "type": "stdio",
       "command": "npx",
-      "args": ["@playwright/mcp@latest"],
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.88",
+        "--config",
+        ".codex/playwright.json",
+        "--headless",
+        "--isolated"
+      ],
       "env": {}
     },
     "context7": {
@@ -12,11 +19,18 @@
     },
     "sequential-thinking": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking@2.2.2"
+      ]
     },
     "shadcn": {
       "command": "npx",
-      "args": ["shadcn@latest", "mcp"]
+      "args": [
+        "-y",
+        "shadcn@4.24.1",
+        "mcp"
+      ]
     }
   }
 }

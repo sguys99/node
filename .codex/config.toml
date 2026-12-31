@@ -1,0 +1,19 @@
+# 프로젝트를 신뢰한 Codex 세션에 적용한다. 서버 버전과 인수는 .mcp.json과 맞춘다.
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@0.0.88", "--config", ".codex/playwright.json", "--headless", "--isolated"]
+startup_timeout_sec = 45
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+# 기존 Claude 도구와의 호환용. 필요한 작업에서만 활성화한다.
+[mcp_servers.sequential-thinking]
+enabled = false
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-sequential-thinking@2.2.2"]
+
+[mcp_servers.shadcn]
+enabled = false
+command = "npx"
+args = ["-y", "shadcn@4.24.1", "mcp"]
