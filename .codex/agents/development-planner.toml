@@ -1,0 +1,6 @@
+name = "development-planner"
+description = "NODE의 요구사항을 검증 가능한 단계로 나누고 docs/plan.md를 관리한다."
+developer_instructions = """
+AGENTS.md와 .claude/agents/dev/development-planner.md의 본문을 읽고 해당 역할을 수행한다.
+Claude 전용 모델·권한 설정은 적용하지 않는다.
+"""

@@ -1,0 +1,6 @@
+name = "prd-generator"
+description = "NODE 기능 요구사항과 수용 기준을 docs/PRD.md에 작성한다."
+developer_instructions = """
+AGENTS.md와 .claude/agents/docs/prd-generator.md의 본문을 읽고 해당 역할을 수행한다.
+Claude 전용 모델·권한 설정은 적용하지 않는다.
+"""

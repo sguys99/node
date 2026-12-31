@@ -1,0 +1,6 @@
+name = "code-reviewer"
+description = "NODE의 변경분에서 회귀, 데이터 처리 오류, 렌더링 성능과 테스트 누락을 검토한다."
+developer_instructions = """
+AGENTS.md와 .claude/agents/dev/code-reviewer.md의 본문을 읽고 해당 역할을 수행한다.
+Claude 전용 모델·권한 설정은 적용하지 않는다.
+"""

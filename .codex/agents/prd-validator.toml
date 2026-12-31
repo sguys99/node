@@ -1,0 +1,6 @@
+name = "prd-validator"
+description = "NODE PRD의 일관성, 기술적 실현 가능성, 검증 누락을 확인한다."
+developer_instructions = """
+AGENTS.md와 .claude/agents/docs/prd-validator.md의 본문을 읽고 해당 역할을 수행한다.
+Claude 전용 모델·권한 설정은 적용하지 않는다.
+"""
