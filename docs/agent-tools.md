@@ -49,3 +49,15 @@ Taste는 검색 당시 최신판의 사이트 목록에 대한 Gen 경고와 자
 - Playwright는 격리된 헤드리스 Chromium에서 WebGL을 사용한다. 새 환경에서는 `npx --yes playwright@1.67.0-alpha-2026-12-17 install chromium`으로 MCP에 대응하는 브라우저를 설치한다. 브라우저 버전도 MCP 업데이트 시 함께 확인한다.
 - Context7은 라이브러리 문서 조회용이다. 외부 요청에 프로젝트 데이터나 인증 정보를 넣지 않는다.
 - sequential-thinking과 shadcn은 Claude의 기존 등록을 유지한다. Codex에서는 기본 비활성 상태다. 필요한 경우 해당 서버의 `enabled` 값을 바꾼다.
+
+## 환경 점검과 역할
+
+복원 후 `python3 tools/check-agents.py`(Python 3.11 이상)로 스킬 링크·역할 원본·MCP 설정을 비교한다. 외부 스킬의 내용과 버전은 `npx --yes skills@1.13.1 check -p`로 확인한다.
+
+두 도구의 공통 역할은 `code-reviewer`, `ui-markup-specialist`, `development-planner`, `prd-generator`, `prd-validator`다. 역할 본문은 `.claude/agents/dev`와 `.claude/agents/docs`에서 수정하고 `.codex/agents`의 TOML에서 해당 경로를 참조한다. Claude의 윤문 역할은 관련 작업에서만 원본을 참고한다.
+
+| Claude 작업 | Codex에서 요청하는 예 |
+|---|---|
+| /docs:update-roadmap | `.claude/commands/docs/update-roadmap.md`에 따라 검증한 항목을 반영해 줘 |
+| /git:branch, /git:commit, /git:merge, /git:pr | `.claude/commands/git/`의 해당 절차를 지정하고 허용한 Git 작업 범위를 함께 적는다 |
+| /node-graph | `$node-graph`로 모바일에서 허브 옆 라벨 겹침을 확인해 줘 |
